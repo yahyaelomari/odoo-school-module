@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue pour ensa.etudiant -->
+    <record id="view_etudiant_tree" model="ir.ui.view">
+        <field name="name">ensa.etudiant.tree</field>
+        <field name="model">ensa.etudiant</field>
+        <field name="arch" type="xml">
+            <tree string="Étudiants">
+                <field name="name" />
+                <field name="prenom" />
+                <field name="numero_inscription" />
+                <field name="semestre" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_etudiant_form" model="ir.ui.view">
+        <field name="name">ensa.etudiant.form</field>
+        <field name="model">ensa.etudiant</field>
+        <field name="arch" type="xml">
+            <form string="Étudiant">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="prenom" />
+                            <field name="numero_inscription" />
+                            <field name="semestre" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action et menu pour Étudiant -->
+    <record id="action_etudiant" model="ir.actions.act_window">
+        <field name="name">Étudiants</field>
+        <field name="res_model">ensa.etudiant</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Vue pour ensa.enseignant -->
+    <record id="view_enseignant_tree" model="ir.ui.view">
+        <field name="name">ensa.enseignant.tree</field>
+        <field name="model">ensa.enseignant</field>
+        <field name="arch" type="xml">
+            <tree string="Enseignants">
+                <field name="name" />
+                <field name="prenom" />
+                <field name="specialite" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_enseignant_form" model="ir.ui.view">
+        <field name="name">ensa.enseignant.form</field>
+        <field name="model">ensa.enseignant</field>
+        <field name="arch" type="xml">
+            <form string="Enseignant">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="prenom" />
+                            <field name="specialite" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action et menu pour Enseignant -->
+    <record id="action_enseignant" model="ir.actions.act_window">
+        <field name="name">Enseignants</field>
+        <field name="res_model">ensa.enseignant</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Vue pour ensa.module -->
+    <record id="view_module_tree" model="ir.ui.view">
+        <field name="name">ensa.module.tree</field>
+        <field name="model">ensa.module</field>
+        <field name="arch" type="xml">
+            <tree string="Modules">
+                <field name="name" />
+                <field name="filiere" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_module_form" model="ir.ui.view">
+        <field name="name">ensa.module.form</field>
+        <field name="model">ensa.module</field>
+        <field name="arch" type="xml">
+            <form string="Module">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="filiere" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action et menu pour Module -->
+    <record id="action_module" model="ir.actions.act_window">
+        <field name="name">Modules</field>
+        <field name="res_model">ensa.module</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Vue pour ensa.matiere -->
+    <record id="view_matiere_tree" model="ir.ui.view">
+        <field name="name">ensa.matiere.tree</field>
+        <field name="model">ensa.matiere</field>
+        <field name="arch" type="xml">
+            <tree string="Matières">
+                <field name="name" />
+                <field name="module_id" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_matiere_form" model="ir.ui.view">
+        <field name="name">ensa.matiere.form</field>
+        <field name="model">ensa.matiere</field>
+        <field name="arch" type="xml">
+            <form string="Matière">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="module_id" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action et menu pour Matière -->
+    <record id="action_matiere" model="ir.actions.act_window">
+        <field name="name">Matières</field>
+        <field name="res_model">ensa.matiere</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Vue pour ensa.inscription_matiere -->
+    <record id="view_inscription_matiere_tree" model="ir.ui.view">
+        <field name="name">ensa.inscription_matiere.tree</field>
+        <field name="model">ensa.inscription_matiere</field>
+        <field name="arch" type="xml">
+            <tree string="Inscriptions aux matières">
+                <field name="etudiant_id" />
+                <field name="matiere_id" />
+                <field name="semestre" />
+                <field name="annee_universitaire" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_inscription_matiere_form" model="ir.ui.view">
+        <field name="name">ensa.inscription_matiere.form</field>
+        <field name="model">ensa.inscription_matiere</field>
+        <field name="arch" type="xml">
+            <form string="Inscription à une matière">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="etudiant_id" />
+                            <field name="matiere_id" />
+                            <field name="semestre" />
+                            <field name="annee_universitaire" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action et menu pour InscriptionMatiere -->
+    <record id="action_inscription_matiere" model="ir.actions.act_window">
+        <field name="name">Inscriptions aux matières</field>
+        <field name="res_model">ensa.inscription_matiere</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Vue pour ensa.salle -->
+    <record id="view_salle_tree" model="ir.ui.view">
+        <field name="name">ensa.salle.tree</field>
+        <field name="model">ensa.salle</field>
+        <field name="arch" type="xml">
+            <tree string="Salles">
+                <field name="name" />
+                <field name="capacite" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_salle_form" model="ir.ui.view">
+        <field name="name">ensa.salle.form</field>
+        <field name="model">ensa.salle</field>
+        <field name="arch" type="xml">
+            <form string="Salle">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="capacite" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action et menu pour Salle -->
+    <record id="action_salle" model="ir.actions.act_window">
+        <field name="name">Salles</field>
+        <field name="res_model">ensa.salle</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Vue pour ensa.examen -->
+    <record id="view_examen_tree" model="ir.ui.view">
+        <field name="name">ensa.examen.tree</field>
+        <field name="model">ensa.examen</field>
+        <field name="arch" type="xml">
+            <tree string="Examens">
+                <field name="name" />
+                <field name="matiere_id" />
+                <field name="type_examen" />
+                <field name="date" />
+                <field name="salle_id" />
+                <field name="heure" />
+                <field name="annee_universitaire" />
+                <field name="enseignant_id" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_examen_form" model="ir.ui.view">
+        <field name="name">ensa.examen.form</field>
+        <field name="model">ensa.examen</field>
+        <field name="arch" type="xml">
+            <form string="Examen">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="matiere_id" />
+                            <field name="type_examen" />
+                            <field name="date" />
+                            <field name="salle_id" />
+                            <field name="heure" />
+                            <field name="annee_universitaire" />
+                            <field name="enseignant_id" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Inscriptions / Résultats">
+                            <field name="result_ids">
+                                <tree editable="bottom">
+                                    <field name="etudiant_id" />
+                                    <field name="state" />
+                                    <field name="note" />
+                                    <field name="mention" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action et menu pour Examen -->
+    <record id="action_examen" model="ir.actions.act_window">
+        <field name="name">Examens</field>
+        <field name="res_model">ensa.examen</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Vue pour ensa.resultat -->
+    <record id="view_resultat_tree" model="ir.ui.view">
+        <field name="name">ensa.resultat.tree</field>
+        <field name="model">ensa.resultat</field>
+        <field name="arch" type="xml">
+            <tree string="Résultats">
+                <field name="etudiant_id" />
+                <field name="examen_id" />
+                <field name="note" />
+                <field name="mention" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_resultat_form" model="ir.ui.view">
+        <field name="name">ensa.resultat.form</field>
+        <field name="model">ensa.resultat</field>
+        <field name="arch" type="xml">
+            <form string="Résultat">
+                <header>
+                    <field name="state" widget="statusbar" clickable="1" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="etudiant_id" />
+                            <field name="examen_id" />
+                            <field name="note" />
+                            <field name="mention" readonly="1" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action et menu pour Resultat -->
+    <record id="action_resultat" model="ir.actions.act_window">
+        <field name="name">Résultats</field>
+        <field name="res_model">ensa.resultat</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Search View for Student -->
+    <record id="view_etudiant_search" model="ir.ui.view">
+        <field name="name">ensa.etudiant.search</field>
+        <field name="model">ensa.etudiant</field>
+        <field name="arch" type="xml">
+            <search string="Recherche Étudiant">
+                <field name="name" />
+                <field name="prenom" />
+                <field name="numero_inscription" />
+                <group expand="0" string="Group By">
+                    <filter string="Semestre" name="group_by_semestre"
+                        context="{'group_by': 'semestre'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Search View for Exam -->
+    <record id="view_examen_search" model="ir.ui.view">
+        <field name="name">ensa.examen.search</field>
+        <field name="model">ensa.examen</field>
+        <field name="arch" type="xml">
+            <search string="Recherche Examen">
+                <field name="name" />
+                <field name="matiere_id" />
+                <filter string="DS" name="ds" domain="[('type_examen', '=', 'ds')]" />
+                <filter string="Final" name="final" domain="[('type_examen', '=', 'final')]" />
+                <filter string="Rattrapage" name="rattrapage"
+                    domain="[('type_examen', '=', 'rattrapage')]" />
+                <group expand="0" string="Group By">
+                    <filter string="Matière" name="group_by_matiere"
+                        context="{'group_by': 'matiere_id'}" />
+                    <filter string="Enseignant" name="group_by_enseignant"
+                        context="{'group_by': 'enseignant_id'}" />
+                    <filter string="Type" name="group_by_type" context="{'group_by': 'type_examen'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Search View for Result -->
+    <record id="view_resultat_search" model="ir.ui.view">
+        <field name="name">ensa.resultat.search</field>
+        <field name="model">ensa.resultat</field>
+        <field name="arch" type="xml">
+            <search string="Recherche Résultat">
+                <field name="etudiant_id" />
+                <field name="examen_id" />
+                <group expand="0" string="Group By">
+                    <filter string="Examen" name="group_by_examen"
+                        context="{'group_by': 'examen_id'}" />
+                    <filter string="Étudiant" name="group_by_etudiant"
+                        context="{'group_by': 'etudiant_id'}" />
+                    <filter string="Mention" name="group_by_mention"
+                        context="{'group_by': 'mention'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Menu principal -->
+    <menuitem id="menu_ensa_examen_main" name="ENSA Examen" sequence="10" />
+    <menuitem id="menu_ensa_examen_configuration" name="Configuration"
+        parent="menu_ensa_examen_main" sequence="20" />
+    <menuitem id="menu_ensa_examen_gestion" name="Gestion" parent="menu_ensa_examen_main"
+        sequence="30" />
+
+    <!-- Sous-menus pour Configuration -->
+    <menuitem id="menu_ensa_examen_configuration_etudiant" name="Étudiants"
+        parent="menu_ensa_examen_configuration" action="action_etudiant" sequence="10" />
+    <menuitem id="menu_ensa_examen_configuration_enseignant" name="Enseignants"
+        parent="menu_ensa_examen_configuration" action="action_enseignant" sequence="20" />
+    <menuitem id="menu_ensa_examen_configuration_module" name="Modules"
+        parent="menu_ensa_examen_configuration" action="action_module" sequence="30" />
+    <menuitem id="menu_ensa_examen_configuration_matiere" name="Matières"
+        parent="menu_ensa_examen_configuration" action="action_matiere" sequence="40" />
+    <menuitem id="menu_ensa_examen_configuration_salle" name="Salles"
+        parent="menu_ensa_examen_configuration" action="action_salle" sequence="50" />
+
+    <!-- Sous-menus pour Gestion -->
+    <menuitem id="menu_ensa_examen_gestion_inscription_matiere" name="Inscriptions aux matières"
+        parent="menu_ensa_examen_gestion" action="action_inscription_matiere" sequence="10" />
+    <menuitem id="menu_ensa_examen_gestion_examen" name="Examens" parent="menu_ensa_examen_gestion"
+        action="action_examen" sequence="20" />
+    <menuitem id="menu_ensa_examen_gestion_resultat" name="Résultats"
+        parent="menu_ensa_examen_gestion" action="action_resultat" sequence="30" />
+</odoo>

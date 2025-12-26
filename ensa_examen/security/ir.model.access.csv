@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ensa_etudiant,ensa.etudiant,model_ensa_etudiant,,1,1,1,1
+access_ensa_enseignant,ensa.enseignant,model_ensa_enseignant,,1,1,1,1
+access_ensa_module,ensa.module,model_ensa_module,,1,1,1,1
+access_ensa_matiere,ensa.matiere,model_ensa_matiere,,1,1,1,1
+access_ensa_inscription_matiere,ensa.inscription_matiere,model_ensa_inscription_matiere,,1,1,1,1
+access_ensa_salle,ensa.salle,model_ensa_salle,,1,1,1,1
+access_ensa_examen,ensa.examen,model_ensa_examen,,1,1,1,1
+access_ensa_resultat,ensa.resultat,model_ensa_resultat,,1,1,1,1
